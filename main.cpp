@@ -5,23 +5,15 @@
 
 int main(int argc, char *argv[])
 {
-    QApplication a(argc, argv);
-    MainWindow w;
+    QApplication app(argc, argv);
+    QApplication::setApplicationName("GuiGitGnucash");
+    QApplication::setApplicationVersion("2.0");
 
- // Центрирование окна на экране
-    QScreen* screen = QGuiApplication::primaryScreen();
-    if (!screen) {
-        qWarning("No primary screen found");
-        return EXIT_FAILURE;
+    MainWindow window;
+    if (QScreen *screen = QGuiApplication::primaryScreen()) {
+        const QRect area = screen->availableGeometry();
+        window.move(area.center() - window.rect().center());
     }
-
-    const QRect availableGeometry = screen->availableGeometry();
-    const QPoint centerPosition = availableGeometry.center() -
-                                  QPoint(w.width() / 2, w.height() / 2);
-
-    w.move(centerPosition);  // перемещаем окно в центр экрана
-
-
-    w.show();
-    return a.exec();
+    window.show();
+    return app.exec();
 }
