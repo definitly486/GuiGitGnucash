@@ -1,0 +1,4 @@
+/build/
+/CMakeUserPresets.json
+*.pro.user
+*.pro.user.*
