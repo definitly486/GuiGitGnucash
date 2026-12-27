@@ -1,6 +1,8 @@
 #pragma once
 
+#include <QByteArray>
 #include <QMainWindow>
+#include <QStringList>
 
 class QLineEdit;
 class QPlainTextEdit;
