@@ -1,33 +1,32 @@
-#ifndef MAINWINDOW_H
-#define MAINWINDOW_H
+#pragma once
 
 #include <QMainWindow>
 
-QT_BEGIN_NAMESPACE
-namespace Ui { class MainWindow; }
-QT_END_NAMESPACE
+class QLineEdit;
+class QPlainTextEdit;
+class QPushButton;
 
-class MainWindow : public QMainWindow
+class MainWindow final : public QMainWindow
 {
-    Q_OBJECT  // Этот макрос необходим для использования сигналов и слотов
+    Q_OBJECT
 
 public:
     explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
-
-     void appendMessage(const QString &message); // объявляем функцию
 
 private slots:
-    void on_pushButton_clicked();
-    void on_lineEdit_cursorPositionChanged();
-
-
-
-    void on_textEdit_undoAvailable(bool b);
-
+    void chooseSourceFile();
+    void chooseRepository();
+    void backupAndPush();
 
 private:
-    Ui::MainWindow *ui;
-};
+    void log(const QString &message);
+    bool runProcess(const QString &program, const QStringList &arguments,
+                    const QByteArray &standardInput, QByteArray *standardOutput,
+                    QByteArray *standardError, int timeoutMs = 120000);
 
-#endif // MAINWINDOW_H
+    QLineEdit *sourceEdit_;
+    QLineEdit *repositoryEdit_;
+    QLineEdit *passwordEdit_;
+    QPlainTextEdit *logView_;
+    QPushButton *runButton_;
+};
