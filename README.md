@@ -45,3 +45,34 @@ GPG is invoked with loopback pinentry and receives the passphrase over stdin,
 not as a command-line argument. The application does not log the passphrase.
 Keep a separate secure copy of the passphrase: without it, the encrypted
 backup cannot be restored.
+
+## Build a Debian package
+
+The project includes a desktop launcher and a scalable SVG application icon.
+CMake/CPack installs them into the standard XDG locations and creates a
+native `.deb` package.
+
+Install the packaging tools and build dependencies:
+
+```sh
+sudo apt update
+sudo apt install build-essential cmake qt6-base-dev gnupg git dpkg-dev
+```
+
+Build the application and package:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+cd build
+cpack -G DEB
+```
+
+The package will be created as `build/guigitgnucash_2.0_amd64.deb`
+(on amd64). Install it with:
+
+```sh
+sudo apt install ./guigitgnucash_2.0_amd64.deb
+```
+
+After installation, GuiGitGnucash appears in the desktop application menu.
