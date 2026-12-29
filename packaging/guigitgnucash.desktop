@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=GuiGitGnucash
+GenericName=GnuCash Backup Manager
+Comment=Encrypt a GnuCash file and back it up to Git
+Exec=GuiGitGnucash
+Icon=guigitgnucash
+Terminal=false
+Categories=Office;Finance;Utility;
+StartupNotify=true
